@@ -19,3 +19,6 @@ __pycache__/
 *.pyc
 .vscode/
 .env
+.env.*
+!.env.example
+supabase-config.js
