@@ -1,6 +1,6 @@
 /* ==========================================================================
    Banco de Questões — Vestibular UFSM
-   Lógica completa em JavaScript puro (sem frameworks e sem backend)
+    Lógica completa em JavaScript puro (sem frameworks; Supabase opcional)
    Módulos:
      1. Estudo por Prova e por Conteúdo
      2. Simulado Cronometrado com resultado detalhado
@@ -461,6 +461,9 @@
   function gravarJSONStorage(chave, valor) {
     try {
       localStorage.setItem(chave, JSON.stringify(valor));
+      if (chave !== CHAVE_FILTROS && chave !== CHAVE_TEMA && chave !== CHAVE_ONBOARDING) {
+        window.UFSMAuthSync?.scheduleSync();
+      }
       return true;
     } catch {
       return false;
@@ -5608,6 +5611,8 @@
   };
 
   // Inicialização
-  carregarDadosSalvos();
-  carregarDados();
+  (window.UFSMAuthSync?.ready || Promise.resolve()).then(() => {
+    carregarDadosSalvos();
+    carregarDados();
+  });
 })();

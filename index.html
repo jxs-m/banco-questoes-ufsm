@@ -124,6 +124,11 @@
           <span id="header-nivel-xp">Nv. 1 · 0 XP</span>
         </button>
 
+        <button type="button" class="nav-pill btn-conta" id="btn-conta" title="Entrar e sincronizar seus estudos entre dispositivos">
+          <i data-lucide="user-round" class="icone-lucide icone-sm"></i>
+          <span id="btn-conta-label">Entrar</span>
+        </button>
+
         <button
           type="button"
           class="nav-pill btn-tema-toggle"
@@ -612,7 +617,7 @@
                 <span class="onboarding-passo-num">1</span>
                 <div>
                   <h3>Seu perfil e objetivo na UFSM</h3>
-                  <p class="texto-suave texto-pequeno">Dados salvos apenas neste navegador.</p>
+                  <p class="texto-suave texto-pequeno">Sem conta, seus dados ficam neste navegador. Entre para sincronizar entre dispositivos.</p>
                 </div>
               </div>
 
@@ -952,6 +957,19 @@
     </div>
   </main>
 
+  <dialog id="dialogo-conta" class="auth-dialog" aria-labelledby="conta-titulo">
+    <div class="auth-dialog-topo">
+      <div>
+        <h2 id="conta-titulo">Sua conta</h2>
+        <p id="conta-email" class="texto-suave">Nenhuma conta conectada</p>
+      </div>
+      <button type="button" id="btn-fechar-conta" class="auth-dialog-fechar" aria-label="Fechar">×</button>
+    </div>
+    <p id="conta-status" class="auth-status" role="status">Entre com Google para sincronizar seus estudos entre dispositivos.</p>
+    <button type="button" id="btn-login-google" class="auth-action">Continuar com Google</button>
+    <button type="button" id="btn-sair-conta" class="auth-action auth-action-secundario" hidden>Sair da conta</button>
+  </dialog>
+
   <!-- Modal simples (lightbox) para ampliar imagens -->
   <div id="modal-imagem" class="modal-imagem oculto" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem">
     <button type="button" class="modal-fechar" id="btn-fechar-modal" aria-label="Fechar imagem ampliada">×</button>
@@ -973,6 +991,9 @@
   <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
 
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-auth.js"></script>
   <script src="cursos_ufsm_2026.js"></script>
   <script src="convocacoes_ufsm_2026.js"></script>
   <script src="dados/classificados_data.js?v=20261209b"></script>

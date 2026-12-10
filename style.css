@@ -2086,6 +2086,83 @@ input[type="number"]:focus {
   background-color: var(--cor-fundo);
 }
 
+.btn-conta {
+  max-width: 150px;
+  overflow: hidden;
+}
+
+.btn-conta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-width: none;
+  margin: auto;
+  padding: 24px;
+  border: 1px solid var(--cor-borda, #cbd5e1);
+  border-radius: 10px;
+  background: var(--cor-fundo, #fff);
+  color: var(--cor-texto, #172033);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+}
+
+.auth-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.58);
+}
+
+.auth-dialog-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.auth-dialog-topo h2 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+
+.auth-dialog-fechar {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  font-size: 1.5rem;
+}
+
+.auth-status {
+  min-height: 44px;
+  margin: 20px 0 14px;
+  font-size: 0.9rem;
+}
+
+.auth-action {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #0f766e;
+  border-radius: 6px;
+  background: #0f766e;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.auth-action-secundario {
+  margin-top: 10px;
+  border-color: var(--cor-borda, #94a3b8);
+  background: transparent;
+  color: inherit;
+}
+
 /* --------------------------------------------------------------------------
    Responsividade
    -------------------------------------------------------------------------- */
